@@ -23,8 +23,6 @@ public class Maze {
 
     public int getRows() { return rows; }
     public int getCols() { return cols; }
-    public Cell getStart() { return grid[0][0]; }
-    public Cell getExit() { return grid[rows - 1][cols - 1]; }
 
     public boolean inBounds(int r, int c) {
         return r >= 0 && r < rows && c >= 0 && c < cols;
@@ -98,58 +96,5 @@ public class Maze {
                 grid[r][c].setVisited(false);
             }
         }
-    }
-
-    public void setAllStates(Cell.State state) {
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
-                grid[r][c].setState(state);
-            }
-        }
-    }
-
-    public int countPassages() {
-        int count = 0;
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
-                if (c < cols - 1 && !grid[r][c].hasRightWall()) count++;
-                if (r < rows - 1 && !grid[r][c].hasBottomWall()) count++;
-            }
-        }
-        return count;
-    }
-
-    public String toString() {
-        return render(null);
-    }
-
-    public String render(ArrayList<Cell> path) {
-        
-        boolean[][] onPath = new boolean[rows][cols];
-        
-        if (path != null) {
-            for (Cell cell : path) {
-                onPath[cell.getRow()][cell.getCol()] = true;
-            }
-        }
-        
-        StringBuilder sb = new StringBuilder();
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
-                sb.append('+').append(grid[r][c].hasTopWall() ? "---" : "   ");
-            }
-            sb.append("+\n");
-
-            for (int c = 0; c < cols; c++) {
-                sb.append(grid[r][c].hasLeftWall() ? '|' : ' ');
-                sb.append(onPath[r][c] ? " * " : "   ");
-            }
-            sb.append(grid[r][cols - 1].hasRightWall() ? '|' : ' ').append('\n');
-        }
-        for (int c = 0; c < cols; c++) {
-            sb.append('+').append(grid[rows - 1][c].hasBottomWall() ? "---" : "   ");
-        }
-        sb.append("+\n");
-        return sb.toString();
     }
 }

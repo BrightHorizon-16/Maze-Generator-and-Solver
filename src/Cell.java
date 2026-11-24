@@ -6,7 +6,7 @@ public class Cell {
     private boolean leftWall = true;
     private boolean rightWall = true;
     private boolean visited = false;
-    private State state = State.UNCARVED;
+    private State state = State.NORMAL;
     
     public Cell(int row, int col) {
         this.row = row;
@@ -40,7 +40,7 @@ public class Cell {
     public String toString() {
         return "(" + row + "," + col + ")";
     }
-}
+
 
 public enum State {
     UNCARVED,
@@ -48,4 +48,5 @@ public enum State {
     ACTIVE,
     EXPLORED,
     PATH
+}
 }
